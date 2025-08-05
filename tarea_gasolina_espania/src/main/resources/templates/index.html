@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Buscar Dataset - datos.gob.es</title>
+    <!-- Bootstrap CSS vía CDN -->
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+            rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-5">
+
+    <!-- Título -->
+    <div class="text-center mb-4">
+        <h1>Consultar Dataset por ID</h1>
+        <p class="text-muted">API de datos.gob.es</p>
+    </div>
+
+    <!-- Formulario de búsqueda -->
+    <form th:action="@{/buscar}" method="post" class="row g-3 mb-5">
+        <div class="col-auto">
+            <input name="datasetId" type="text"
+                   th:value="${datasetId}"
+                   class="form-control" placeholder="Introduce ID">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary mb-3">
+                Buscar
+            </button>
+        </div>
+    </form>
+
+    <!-- Resultado de la búsqueda -->
+    <div th:if="${resultado != null}" class="card">
+        <div class="card-header bg-success text-white">
+            Resultado para ID: <span th:text="${datasetId}"></span>
+        </div>
+        <div class="card-body">
+            <h5 class="card-title" th:text="${resultado.title['es']}"></h5>
+            <p class="card-text" th:text="${resultado.description['es']}"></p>
+            <p>
+                <strong>Keywords:</strong>
+                <span th:each="kw : ${resultado.keywordSet}"
+                      th:text="${kw}" class="badge bg-secondary me-1"></span>
+            </p>
+        </div>
+    </div>
+
+    <!-- Mensaje si no hay resultado -->
+    <div th:if="${resultado == null && datasetId != null}"
+         class="alert alert-warning">
+        No se encontró ningún dataset con ID '<span th:text="${datasetId}"></span>'.
+    </div>
+
+</div>
+
+<!-- Bootstrap JS (opcional) -->
+<script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+</script>
+</body>
+</html>
